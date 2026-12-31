@@ -1,0 +1,9 @@
+.env
+
+/.idea/
+make/config.local.mk
+
+core/public/shocotte
+core/public/shocotte-journal
+core/public/shocotte-shm
+core/public/shocotte-wal

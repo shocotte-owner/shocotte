@@ -1,0 +1,41 @@
+<!-- layout.shell.html -->
+<div class="theme-invalid flex min-h-screen flex-col">
+  <header>
+    <a data-shocotte-slot="site-name" href="/">Site</a>
+    <div data-shocotte-slot="user-menu"></div>
+    <nav data-shocotte-slot="nav" class="flex gap-4">
+      <a
+        data-shocotte-bind="nav.label"
+        data-shocotte-bind-href="nav.href"
+        href="/"
+      >
+        ホーム
+      </a>
+    </nav>
+  </header>
+  <main data-shocotte-slot="children"></main>
+  <footer data-shocotte-slot="footer" class="border-t border-border py-10">
+    <div
+      data-shocotte-bind="settings.siteFooterDescriptionHtml"
+      class="text-sm text-muted"
+    >
+      <p>説明</p>
+    </div>
+    <div data-shocotte-slot="footer-link-columns" class="grid gap-8">
+      <div data-shocotte-slot="footer-link-column">
+        <h3 class="text-sm font-semibold">サービス</h3>
+        <ul>
+          <li>
+            <a href="/">コンサルティング</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div
+      data-shocotte-bind="settings.siteFooterCopyrightHtml"
+      class="text-sm text-muted"
+    >
+      <p>©</p>
+    </div>
+  </footer>
+</div>

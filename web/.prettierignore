@@ -1,0 +1,7 @@
+.next
+.tmp
+.shocotte-releases
+node_modules
+package-lock.json
+src/themes/_shared/registry.catalog.generated.ts
+src/themes/_shared/registry.loaders.generated.ts

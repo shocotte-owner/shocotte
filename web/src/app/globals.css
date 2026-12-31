@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+@import '../themes/_shared/frame/importedNavShell.css';
+
+/**
+ * 取込の cms-html-source.ts と、反映が書く cms-live-top-source.ts をスキャンする。
+ * 管理 HTML はテーマ契約のファイルへ混ぜない。
+ * web/ の外（core/ など）は Tailwind / Turbopack が辿れない。
+ */
+@source '../themes/**/cms-html-source.ts';
+@source '../themes/**/cms-live-top-source.ts';
+
+/**
+ * 公開サイト共通のセマンティック utility 定義（1 箇所のみ）。
+ * 各テーマの .theme-{slug} で --shocotte-* と --color-* を両方設定すること。
+ */
+@theme {
+  --color-background: var(--shocotte-background, #ffffff);
+  --color-foreground: var(--shocotte-foreground, #171717);
+  --color-muted: var(--shocotte-muted, #6b7280);
+  --color-accent: var(--shocotte-accent, #2563eb);
+  --color-accent-foreground: var(--shocotte-accent-foreground, #ffffff);
+  --color-border: var(--shocotte-border, #e5e7eb);
+  --font-sans: var(
+    --shocotte-font-sans,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif
+  );
+  --font-serif: var(
+    --shocotte-font-serif,
+    ui-serif,
+    Georgia,
+    Cambria,
+    'Times New Roman',
+    Times,
+    serif
+  );
+  --leading-editorial: var(--shocotte-leading-editorial, 1.7);
+  --tracking-editorial: var(--shocotte-tracking-editorial, -0.02em);
+}
+
+/* layer 外に置くと Tailwind preflight より優先される */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+a[href],
+select:not(:disabled),
+summary,
+label[for],
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: not-allowed;
+}
+
+/* アイコンボタン内 SVG でカーソルが親から継承されない場合の対策 */
+button:not(:disabled) > svg,
+a[href] > svg {
+  pointer-events: none;
+}
+
+/* type=search のブラウザ組み込みクリア（×）ボタン */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-ms-clear {
+  cursor: pointer;
+}
+
+/* 管理画面用ベース（公開サイトの配色は themes 配下 tokens.css が担当） */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+/* TipTap WYSIWYG — 長文時は画面全体を伸ばさず、本文エリア内をスクロールする */
+.rich-text-editor-content .ProseMirror {
+  max-height: min(32rem, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ProseMirror div[data-youtube-video],
+.prose-theme div[data-youtube-video] {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.ProseMirror div[data-youtube-video] iframe,
+.prose-theme div[data-youtube-video] iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ProseMirror video.rich-text-video-embed,
+.prose-theme video.rich-text-video-embed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+/* 管理画面日付ピッカー — セル幅潰れ防止（公開フォーム日付ピッカーと同様） */
+.admin-day-picker .rdp-month_grid {
+  border-collapse: collapse;
+}
+.admin-day-picker .rdp-day {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  box-sizing: border-box;
+  text-align: center;
+  vertical-align: middle;
+}
+.admin-day-picker .rdp-day_button {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 2.625rem;
+  min-height: 2.625rem;
+  width: 2.625rem;
+  height: 2.625rem;
+  align-items: center;
+  justify-content: center;
+}
+.admin-day-picker .rdp-weekday {
+  min-width: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.5rem 0.125rem;
+  text-align: center;
+}
+.admin-day-picker .rdp-month_caption {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+.admin-day-picker .rdp-root {
+  --rdp-accent-color: #475569;
+  --rdp-accent-background-color: #f1f5f9;
+  --rdp-today-color: #b45309;
+  --rdp-selected-border: 2px solid #475569;
+  --rdp-weekday-text-transform: none;
+}
+.admin-day-picker
+  .rdp-today:not(.rdp-outside):not(.rdp-selected):not(.rdp-weekend-sunday):not(
+    .rdp-weekend-saturday
+  )
+  .rdp-day_button {
+  font-weight: 700;
+  color: var(--rdp-today-color);
+  border-color: var(--rdp-today-color);
+  background-color: #fffbeb;
+}
+
+/* 日付ピッカー共通 — 土日の色（管理・公開） */
+.shocotte-day-picker .rdp-weekday:nth-child(1),
+.shocotte-day-picker
+  .rdp-weekend-sunday:not(.rdp-outside):not(.rdp-selected)
+  .rdp-day_button {
+  color: #dc2626;
+}
+.shocotte-day-picker .rdp-weekday:nth-child(7),
+.shocotte-day-picker
+  .rdp-weekend-saturday:not(.rdp-outside):not(.rdp-selected)
+  .rdp-day_button {
+  color: #2563eb;
+}
+.shocotte-day-picker
+  .rdp-today.rdp-weekend-sunday:not(.rdp-outside):not(.rdp-selected)
+  .rdp-day_button {
+  font-weight: 700;
+  color: #dc2626;
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+.shocotte-day-picker
+  .rdp-today.rdp-weekend-saturday:not(.rdp-outside):not(.rdp-selected)
+  .rdp-day_button {
+  font-weight: 700;
+  color: #2563eb;
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+.shocotte-day-picker .rdp-month_caption {
+  font-size: 0.875rem;
+}
+.shocotte-day-picker .rdp-dropdowns {
+  gap: 0.375rem;
+}
+.shocotte-day-picker .rdp-dropdown_root select,
+.shocotte-day-picker .rdp-dropdown {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+.admin-day-picker .rdp-dropdown_root select {
+  border-radius: 0.25rem;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  padding: 0.25rem 0.375rem;
+  color: #0f172a;
+}
+.public-form-day-picker .rdp-dropdown_root select {
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  padding: 0.25rem 0.375rem;
+  color: var(--foreground);
+}
+
+/* 公開フォーム日付ピッカー */
+.public-form-day-picker .rdp-month_grid {
+  border-collapse: collapse;
+}
+.public-form-day-picker .rdp-day {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  box-sizing: border-box;
+  text-align: center;
+  vertical-align: middle;
+}
+.public-form-day-picker .rdp-day_button {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 2.625rem;
+  min-height: 2.625rem;
+  width: 2.625rem;
+  height: 2.625rem;
+  align-items: center;
+  justify-content: center;
+}
+.public-form-day-picker .rdp-weekday {
+  min-width: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.5rem 0.125rem;
+  text-align: center;
+}
+.public-form-day-picker .rdp-month_caption {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+.public-form-day-picker .rdp-root {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: color-mix(
+    in srgb,
+    var(--accent) 12%,
+    transparent
+  );
+  --rdp-today-color: var(--accent);
+  --rdp-selected-border: 2px solid var(--accent);
+  --rdp-weekday-text-transform: none;
+}
+.public-form-day-picker
+  .rdp-today:not(.rdp-outside):not(.rdp-selected):not(.rdp-weekend-sunday):not(
+    .rdp-weekend-saturday
+  )
+  .rdp-day_button {
+  font-weight: 700;
+  color: var(--rdp-today-color);
+  border-color: color-mix(in srgb, var(--rdp-today-color) 60%, transparent);
+  background-color: color-mix(in srgb, var(--rdp-today-color) 14%, transparent);
+}
+
+/* 公開通常帳票: 印刷時はサイトシェルを出さない（取込テーマ含む） */
+@media print {
+  body:has([data-ec-order-document-print]) header,
+  body:has([data-ec-order-document-print]) footer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,41 @@
+<!-- page.form.html -->
+<div class="mx-auto max-w-2xl px-4 py-12 sm:px-6 lg:px-8">
+  <header class="text-center">
+    <p class="text-sm font-medium uppercase tracking-wider text-accent">
+      Contact
+    </p>
+    <h1
+      data-shocotte-slot="form-title"
+      class="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+    >
+      お問い合わせ
+    </h1>
+  </header>
+
+  <div
+    data-shocotte-slot="form-intro"
+    class="prose-theme max-w-none mt-6 text-center text-muted"
+  >
+    <p class="leading-relaxed">
+      サービスに関するご質問、お見積りのご依頼など、お気軽にお問い合わせください。
+    </p>
+  </div>
+
+  <form data-shocotte-slot="form-view" class="mt-8 space-y-6">
+    <div data-shocotte-slot="form-part-row" class="space-y-2">
+      <label
+        data-shocotte-bind="form.part.label"
+        class="block text-sm font-medium text-foreground"
+      >
+        お名前
+      </label>
+      <div data-shocotte-slot="form-part-field"></div>
+    </div>
+    <button
+      type="submit"
+      class="w-full rounded-lg bg-accent px-6 py-3 text-sm font-medium text-accent-foreground sm:w-auto"
+    >
+      送信する
+    </button>
+  </form>
+</div>

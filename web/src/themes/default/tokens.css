@@ -1,0 +1,87 @@
+.theme-default {
+  --shocotte-background: #ffffff;
+  --shocotte-foreground: #222222;
+  --shocotte-muted: #777777;
+  --shocotte-accent: #1e73be;
+  --shocotte-accent-foreground: #ffffff;
+  --shocotte-border: #e6e6e6;
+  --shocotte-font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --color-background: var(--shocotte-background);
+  --color-foreground: var(--shocotte-foreground);
+  --color-muted: var(--shocotte-muted);
+  --color-accent: var(--shocotte-accent);
+  --color-accent-foreground: var(--shocotte-accent-foreground);
+  --color-border: var(--shocotte-border);
+  --font-sans: var(--shocotte-font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-default .prose-theme h1,
+.theme-default .prose-theme h2,
+.theme-default .prose-theme h3 {
+  color: var(--color-foreground);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.theme-default .prose-theme h1 {
+  font-size: 1.875rem;
+}
+
+.theme-default .prose-theme h2 {
+  font-size: 1.375rem;
+}
+
+.theme-default .prose-theme p {
+  margin-bottom: 1em;
+  line-height: 1.75;
+}
+
+.theme-default .prose-theme a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.theme-default .prose-theme a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* TOP html（cms-html-source / デモ seeder と対応） */
+.theme-default .default-top-intro {
+  padding-bottom: 0.5rem;
+}
+
+.theme-default .default-top-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--color-foreground);
+}
+
+.theme-default .default-top-lead {
+  margin: 0.875rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.theme-default .default-top-articles-title {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}

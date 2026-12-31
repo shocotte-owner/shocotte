@@ -1,0 +1,53 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+services:
+    -
+        class: Shocotte\PhpStan\ForbiddenPersistenceInControllerRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\NoControllerModelMethodCallRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\MissingClassConstantNativeTypeRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\NoServiceLocatorInAppRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\HttpResourcePurityRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\NoRequestHelperInDomainRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\NoDomainServiceInControllerRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Shocotte\PhpStan\NoActionToActionDependencyRule
+        tags:
+            - phpstan.rules.rule
+
+parameters:
+    paths:
+        - app
+        - database
+        - phpstan
+        - routes
+
+    level: 8
+
+    excludePaths:
+        - app/Modules/*/Tests/*
+        - dev-stubs (?)
+
+    # role は実行時に文字列でも渡りうるため instanceof は防御的に残す（PHPDoc 由来の
+    # 「常に false」判定を確定扱いにしない）
+    treatPhpDocTypesAsCertain: false

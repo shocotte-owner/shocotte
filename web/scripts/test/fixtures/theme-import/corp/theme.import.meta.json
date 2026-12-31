@@ -1,0 +1,19 @@
+{
+  "slug": "corp",
+  "name": "Corp",
+  "description": "Corporate site theme imported from HTML parts",
+  "strings": {
+    "articleList.badge": {
+      "ja": "News",
+      "en": "News"
+    },
+    "home.articlesTitle": {
+      "ja": "お知らせ",
+      "en": "News"
+    },
+    "home.articlesLead": {
+      "ja": "最新のニュースとプレスリリース",
+      "en": "Latest news and press releases"
+    }
+  }
+}

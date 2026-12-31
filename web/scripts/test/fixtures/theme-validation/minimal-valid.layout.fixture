@@ -1,0 +1,11 @@
+/** validate-themes テスト用 layout（有効） */
+export function Layout() {
+  return (
+    <div className='theme-test'>
+      <header>
+        <SiteUserMenu />
+      </header>
+      <main>{null}</main>
+    </div>
+  );
+}

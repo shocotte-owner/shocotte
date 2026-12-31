@@ -1,0 +1,31 @@
+<!-- page.articles-hub.html -->
+<div class="theme-corp-articles-hub space-y-8">
+  <header class="space-y-3">
+    <h1
+      data-shocotte-slot="hub-title"
+      class="text-3xl font-bold tracking-tight"
+    ></h1>
+    <div
+      data-shocotte-slot="hub-intro"
+      class="prose-theme max-w-none text-muted"
+    ></div>
+  </header>
+  <ul data-shocotte-slot="hub-articles" class="divide-y divide-border">
+    <li class="group py-6">
+      <time data-shocotte-bind="article.publishedAt" class="text-sm text-muted">
+        2026.03.15
+      </time>
+      <a
+        data-shocotte-bind-href="article.slug"
+        data-shocotte-bind="article.title"
+        class="mt-2 block text-lg font-medium text-foreground group-hover:text-accent"
+      >
+        タイトル
+      </a>
+      <p data-shocotte-bind="article.excerpt" class="mt-2 text-sm text-muted">
+        抜粋
+      </p>
+    </li>
+  </ul>
+  <nav data-shocotte-slot="pagination" class="pt-4"></nav>
+</div>

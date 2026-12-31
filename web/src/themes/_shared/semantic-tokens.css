@@ -1,0 +1,4 @@
+/**
+ * @theme 定義は src/app/globals.css に集約。
+ * 各テーマの tokens.css は .theme-{slug} で --shocotte-* と --color-* を設定する。
+ */

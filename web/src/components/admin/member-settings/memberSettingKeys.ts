@@ -1,0 +1,74 @@
+import {
+  MEMBER_LOGIN_HISTORY_DISPLAY_MAX_KEY,
+  MEMBER_LOGIN_HISTORY_ENABLED_KEY,
+  MEMBER_LOGIN_HISTORY_MAX_ENTRIES_KEY,
+  MEMBER_LOGIN_HISTORY_RETENTION_LIMITED_KEY,
+} from '@/components/admin/MemberLoginHistorySettingFields';
+import {
+  MEMBER_REGISTRATION_LEGAL_ENABLED_KEY,
+  MEMBER_REGISTRATION_PRIVACY_HTML_KEY,
+  MEMBER_REGISTRATION_TERMS_HTML_KEY,
+} from '@/components/admin/MemberRegistrationLegalSettingFields';
+
+export {
+  MEMBER_LOGIN_HISTORY_DISPLAY_MAX_KEY,
+  MEMBER_LOGIN_HISTORY_ENABLED_KEY,
+  MEMBER_LOGIN_HISTORY_MAX_ENTRIES_KEY,
+  MEMBER_LOGIN_HISTORY_RETENTION_LIMITED_KEY,
+} from '@/components/admin/MemberLoginHistorySettingFields';
+export {
+  MEMBER_REGISTRATION_LEGAL_ENABLED_KEY,
+  MEMBER_REGISTRATION_PRIVACY_HTML_KEY,
+  MEMBER_REGISTRATION_TERMS_HTML_KEY,
+} from '@/components/admin/MemberRegistrationLegalSettingFields';
+
+/** 会員機能 ON/OFF */
+export const MEMBER_ENABLED_KEY = 'memberEnabled';
+/** 会員登録 ON/OFF */
+export const MEMBER_REGISTRATION_ENABLED_KEY = 'memberRegistrationEnabled';
+/** 会員ログイン ON/OFF */
+export const MEMBER_LOGIN_ENABLED_KEY = 'memberLoginEnabled';
+/** 会員機能だけのメンテナンス ON/OFF */
+export const MEMBER_MAINTENANCE_ENABLED_KEY = 'memberMaintenanceEnabled';
+/** 会員機能メンテナンスの案内文言 */
+export const MEMBER_MAINTENANCE_MESSAGE_KEY = 'memberMaintenanceMessage';
+/** 会員パスワード最小文字数 */
+export const MEMBER_PASSWORD_MIN_LENGTH_KEY = 'memberPasswordMinLength';
+/** 会員パスワード英字必須 */
+export const MEMBER_PASSWORD_REQUIRE_LETTER_KEY = 'memberPasswordRequireLetter';
+/** 会員パスワード数字必須 */
+export const MEMBER_PASSWORD_REQUIRE_NUMBER_KEY = 'memberPasswordRequireNumber';
+/** 会員パスワード記号必須 */
+export const MEMBER_PASSWORD_REQUIRE_SYMBOL_KEY = 'memberPasswordRequireSymbol';
+/** 会員メールアドレス確認 ON/OFF */
+export const MEMBER_EMAIL_VERIFICATION_ENABLED_KEY =
+  'memberEmailVerificationEnabled';
+/** 会員退会完了メール送信 ON/OFF */
+export const MEMBER_WITHDRAWAL_EMAIL_ENABLED_KEY =
+  'memberWithdrawalEmailEnabled';
+
+/**
+ * 会員機能設定画面が PUT するキー（他セクションを巻き込まない）
+ *
+ * Wire camelCase。メール文面キーは含まない
+ */
+export const MEMBER_SETTING_SAVE_KEYS = new Set([
+  MEMBER_ENABLED_KEY,
+  MEMBER_REGISTRATION_ENABLED_KEY,
+  MEMBER_LOGIN_ENABLED_KEY,
+  MEMBER_MAINTENANCE_ENABLED_KEY,
+  MEMBER_MAINTENANCE_MESSAGE_KEY,
+  MEMBER_PASSWORD_MIN_LENGTH_KEY,
+  MEMBER_PASSWORD_REQUIRE_LETTER_KEY,
+  MEMBER_PASSWORD_REQUIRE_NUMBER_KEY,
+  MEMBER_PASSWORD_REQUIRE_SYMBOL_KEY,
+  MEMBER_EMAIL_VERIFICATION_ENABLED_KEY,
+  MEMBER_WITHDRAWAL_EMAIL_ENABLED_KEY,
+  MEMBER_LOGIN_HISTORY_ENABLED_KEY,
+  MEMBER_LOGIN_HISTORY_RETENTION_LIMITED_KEY,
+  MEMBER_LOGIN_HISTORY_MAX_ENTRIES_KEY,
+  MEMBER_LOGIN_HISTORY_DISPLAY_MAX_KEY,
+  MEMBER_REGISTRATION_LEGAL_ENABLED_KEY,
+  MEMBER_REGISTRATION_PRIVACY_HTML_KEY,
+  MEMBER_REGISTRATION_TERMS_HTML_KEY,
+]);

@@ -1,0 +1,49 @@
+/** トランザクションメール設定の管理一覧 key */
+export const MAIL_ACCENT_COLOR_KEY = 'mailAccentColor';
+export const TRANSACTIONAL_MAIL_FOOTER_HTML_KEY = 'transactionalMailFooterHtml';
+export const MEMBER_PASSWORD_RESET_EMAIL_SUBJECT_KEY =
+  'memberPasswordResetEmailSubject';
+export const MEMBER_PASSWORD_RESET_EMAIL_INTRO_HTML_KEY =
+  'memberPasswordResetEmailIntroHtml';
+export const MEMBER_PASSWORD_RESET_EMAIL_ACTION_LABEL_KEY =
+  'memberPasswordResetEmailActionLabel';
+export const MEMBER_PASSWORD_RESET_EMAIL_FOOTER_HTML_KEY =
+  'memberPasswordResetEmailFooterHtml';
+export const FORM_CONFIRMATION_EMAIL_SUBJECT_KEY =
+  'formConfirmationEmailSubject';
+export const FORM_CONFIRMATION_EMAIL_INTRO_HTML_KEY =
+  'formConfirmationEmailIntroHtml';
+export const FORM_CONFIRMATION_EMAIL_FOOTER_HTML_KEY =
+  'formConfirmationEmailFooterHtml';
+export const MEMBER_VERIFY_EMAIL_SUBJECT_KEY = 'memberVerifyEmailSubject';
+export const MEMBER_VERIFY_EMAIL_INTRO_HTML_KEY = 'memberVerifyEmailIntroHtml';
+export const MEMBER_VERIFY_EMAIL_ACTION_LABEL_KEY =
+  'memberVerifyEmailActionLabel';
+export const MEMBER_VERIFY_EMAIL_FOOTER_HTML_KEY =
+  'memberVerifyEmailFooterHtml';
+export const MEMBER_WITHDRAWAL_EMAIL_SUBJECT_KEY =
+  'memberWithdrawalEmailSubject';
+export const MEMBER_WITHDRAWAL_EMAIL_INTRO_HTML_KEY =
+  'memberWithdrawalEmailIntroHtml';
+export const MEMBER_WITHDRAWAL_EMAIL_FOOTER_HTML_KEY =
+  'memberWithdrawalEmailFooterHtml';
+
+/** メール設定ページに属するキー一覧 */
+export const MAIL_SETTING_KEYS = [
+  MAIL_ACCENT_COLOR_KEY,
+  TRANSACTIONAL_MAIL_FOOTER_HTML_KEY,
+  MEMBER_PASSWORD_RESET_EMAIL_SUBJECT_KEY,
+  MEMBER_PASSWORD_RESET_EMAIL_INTRO_HTML_KEY,
+  MEMBER_PASSWORD_RESET_EMAIL_ACTION_LABEL_KEY,
+  MEMBER_PASSWORD_RESET_EMAIL_FOOTER_HTML_KEY,
+  FORM_CONFIRMATION_EMAIL_SUBJECT_KEY,
+  FORM_CONFIRMATION_EMAIL_INTRO_HTML_KEY,
+  FORM_CONFIRMATION_EMAIL_FOOTER_HTML_KEY,
+  MEMBER_VERIFY_EMAIL_SUBJECT_KEY,
+  MEMBER_VERIFY_EMAIL_INTRO_HTML_KEY,
+  MEMBER_VERIFY_EMAIL_ACTION_LABEL_KEY,
+  MEMBER_VERIFY_EMAIL_FOOTER_HTML_KEY,
+  MEMBER_WITHDRAWAL_EMAIL_SUBJECT_KEY,
+  MEMBER_WITHDRAWAL_EMAIL_INTRO_HTML_KEY,
+  MEMBER_WITHDRAWAL_EMAIL_FOOTER_HTML_KEY,
+] as const;

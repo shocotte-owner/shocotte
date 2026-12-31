@@ -1,0 +1,28 @@
+/vendor
+/node_modules
+/public/build
+/public/storage
+/storage/*.key
+/storage/pail
+.env
+.env.e2e
+.env.testing
+.env.backup
+.env.production
+/storage/e2e
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+# SQLite 誤配置時の core/ 直下ゴミ（置き場は .env.* / storage/e2e 等）
+/shocotte
+/shocotte-journal
+/shocotte-wal
+/shocotte-shm
+/storage/tmp/
+# モジュール install / boot 同期で展開される管理翻訳オーバーレイ
+/lang/*/module-overlays/

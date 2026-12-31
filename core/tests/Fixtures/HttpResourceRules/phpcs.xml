@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<ruleset name="HttpResourcePurityFixture">
+    <rule ref="../../../phpcs-rules/Shocotte/Sniffs/HttpResources/PuritySniff.php"/>
+</ruleset>

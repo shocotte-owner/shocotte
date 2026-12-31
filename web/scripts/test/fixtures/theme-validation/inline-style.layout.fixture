@@ -1,0 +1,11 @@
+/** validate-themes テスト用 layout（inline style 違反） */
+export function Layout() {
+  return (
+    <div className='theme-bad' style={{ color: 'red' }}>
+      <header>
+        <SiteUserMenu />
+      </header>
+      <main />
+    </div>
+  );
+}

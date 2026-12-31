@@ -1,0 +1,11 @@
+/** validate-themes テスト用 layout（SiteUserMenu が header 外） */
+export function Layout() {
+  return (
+    <div className='theme-bad'>
+      <header />
+      <main>
+        <SiteUserMenu />
+      </main>
+    </div>
+  );
+}

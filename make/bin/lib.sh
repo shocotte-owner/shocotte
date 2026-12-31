@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# make/bin 共通 — リポジトリルートで docker compose を実行する
+
+set -euo pipefail
+
+MAKE_BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${MAKE_BIN}/../.." && pwd)"
+cd "${PROJECT_ROOT}"
+
+: "${COMPOSE_FILE:=docker-compose.dev.yml}"
+: "${DB_PASSWORD:=secret}"
+: "${E2E_STORAGE_PATH:=/var/www/html/storage/e2e}"
+: "${COMPOSE_PROJECT_NAME:=$(basename "${PROJECT_ROOT}")}"
+: "${WEB_PORT:=3000}"
+: "${CORE_PORT:=8000}"
+: "${DB_PORT:=3307}"
+: "${MAILPIT_SMTP_PORT:=1025}"
+: "${MAILPIT_UI_PORT:=8025}"
+
+export COMPOSE_PROJECT_NAME WEB_PORT CORE_PORT DB_PORT MAILPIT_SMTP_PORT MAILPIT_UI_PORT
+export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:${WEB_PORT}}"
+export SHOCOTTE_FRONT_URL="${SHOCOTTE_FRONT_URL:-http://127.0.0.1:${WEB_PORT}}"
+
+COMPOSE=(docker compose -f "${COMPOSE_FILE}" -p "${COMPOSE_PROJECT_NAME}")
+
+# make dev / dev-d と同じ MCP 環境（e2e 終了 trap の web 再作成用）
+export SHOCOTTE_THEME_MCP_ENABLED="${SHOCOTTE_THEME_MCP_ENABLED:-1}"
+export SHOCOTTE_CONTENT_MCP_ENABLED="${SHOCOTTE_CONTENT_MCP_ENABLED:-1}"
+export SHOCOTTE_THEME_MCP_ALLOWED_ORIGINS="${SHOCOTTE_THEME_MCP_ALLOWED_ORIGINS:-}"
+export SHOCOTTE_THEME_MCP_ALLOWED_IPS="${SHOCOTTE_THEME_MCP_ALLOWED_IPS:-}"
+export SHOCOTTE_THEME_MCP_OAUTH_ENTRY_SECRET="${SHOCOTTE_THEME_MCP_OAUTH_ENTRY_SECRET:-shocotte-dev-theme-oauth-entry-secret}"
+export SHOCOTTE_CONTENT_MCP_ALLOWED_ORIGINS="${SHOCOTTE_CONTENT_MCP_ALLOWED_ORIGINS:-}"
+export SHOCOTTE_CONTENT_MCP_ALLOWED_IPS="${SHOCOTTE_CONTENT_MCP_ALLOWED_IPS:-}"
+export SHOCOTTE_CONTENT_MCP_OAUTH_ENTRY_SECRET="${SHOCOTTE_CONTENT_MCP_OAUTH_ENTRY_SECRET:-shocotte-dev-content-oauth-entry-secret}"
+export SHOCOTTE_MCP_TRUST_LOOPBACK_HOST="${SHOCOTTE_MCP_TRUST_LOOPBACK_HOST:-1}"
+
+# make サブターゲットをルートから呼ぶ
+run_make() {
+  make -C "${PROJECT_ROOT}" "$@"
+}

@@ -1,0 +1,151 @@
+.theme-journal {
+  --shocotte-background: #f7f7f5;
+  --shocotte-foreground: #1a1a1a;
+  --shocotte-muted: #5c5c5c;
+  --shocotte-accent: #b42318;
+  --shocotte-accent-foreground: #ffffff;
+  --shocotte-border: #d9d4c8;
+  --shocotte-font-sans:
+    var(--font-journal-sans), ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --shocotte-font-serif:
+    var(--font-journal-serif), ui-serif, Georgia, Cambria, 'Times New Roman',
+    Times, serif;
+  --shocotte-leading-editorial: 1.75;
+  --shocotte-tracking-editorial: -0.02em;
+  --color-background: var(--shocotte-background);
+  --color-foreground: var(--shocotte-foreground);
+  --color-muted: var(--shocotte-muted);
+  --color-accent: var(--shocotte-accent);
+  --color-accent-foreground: var(--shocotte-accent-foreground);
+  --color-border: var(--shocotte-border);
+  --font-sans: var(--shocotte-font-sans);
+  --font-serif: var(--shocotte-font-serif);
+  --leading-editorial: var(--shocotte-leading-editorial);
+  --tracking-editorial: var(--shocotte-tracking-editorial);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.theme-journal .prose-theme h1,
+.theme-journal .prose-theme h2,
+.theme-journal .prose-theme h3,
+.theme-journal .journal-prose h1,
+.theme-journal .journal-prose h2,
+.theme-journal .journal-prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: var(--tracking-editorial);
+  margin-top: 1.75em;
+  margin-bottom: 0.6em;
+  line-height: 1.25;
+}
+
+.theme-journal .prose-theme h1,
+.theme-journal .journal-prose h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+}
+
+.theme-journal .prose-theme p,
+.theme-journal .journal-prose p {
+  margin-bottom: 1.15em;
+  line-height: var(--leading-editorial);
+  color: var(--color-foreground);
+}
+
+.theme-journal .prose-theme a,
+.theme-journal .journal-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.theme-journal .prose-theme strong,
+.theme-journal .journal-prose strong {
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.theme-journal .prose-theme ul,
+.theme-journal .prose-theme ol,
+.theme-journal .journal-prose ul,
+.theme-journal .journal-prose ol {
+  margin: 1.25em 0;
+  padding-left: 1.35em;
+  line-height: var(--leading-editorial);
+}
+
+.theme-journal .prose-theme li + li,
+.theme-journal .journal-prose li + li {
+  margin-top: 0.4em;
+}
+
+.theme-journal .prose-theme blockquote,
+.theme-journal .journal-prose blockquote {
+  margin: 1.5em 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--color-border);
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.theme-journal .prose-theme img,
+.theme-journal .journal-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.theme-journal .journal-top-masthead {
+  margin: 0;
+}
+
+.theme-journal .journal-top-masthead__figure {
+  margin: 0 0 1.5rem;
+  overflow: hidden;
+}
+
+.theme-journal .journal-top-masthead__img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+.theme-journal .journal-top-masthead__lede {
+  margin: 0;
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-editorial);
+  color: var(--color-foreground);
+}
+
+.theme-journal .journal-top-masthead__dek {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.theme-journal .journal-article-figure {
+  margin: 1.5rem 0;
+}
+
+.theme-journal .journal-article-figure img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+.theme-journal .journal-article-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}

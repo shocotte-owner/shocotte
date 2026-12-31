@@ -1,0 +1,85 @@
+<!-- layout.shell.html -->
+<div
+  class="theme-corp flex min-h-screen flex-col bg-background text-foreground"
+>
+  <div class="hidden" aria-hidden="true">
+    <span data-shocotte-token="accent" data-shocotte-value="#0f766e"></span>
+  </div>
+  <header
+    class="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur"
+  >
+    <div
+      class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8"
+    >
+      <a
+        data-shocotte-slot="site-name"
+        href="/"
+        class="text-lg font-bold tracking-tight"
+        >Corp</a
+      >
+      <nav data-shocotte-slot="nav" class="hidden items-center gap-8 md:flex">
+        <a
+          data-shocotte-bind="nav.label"
+          data-shocotte-bind-href="nav.href"
+          href="/"
+          class="text-sm font-medium text-muted hover:text-foreground"
+        >
+          ホーム
+        </a>
+      </nav>
+      <div class="flex shrink-0 items-center gap-3">
+        <div data-shocotte-slot="header-extras" class="shrink-0"></div>
+        <div data-shocotte-slot="user-menu" class="flex shrink-0 items-center">
+          <span
+            class="flex shrink-0 items-center gap-3 whitespace-nowrap text-sm text-muted"
+          >
+            <span>ログイン</span>
+            <span>会員登録</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main data-shocotte-slot="children" class="flex-1"></main>
+  <footer data-shocotte-slot="footer" class="border-t border-border py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        data-shocotte-bind="settings.siteFooterDescriptionHtml"
+        class="prose-theme max-w-none text-sm text-muted"
+      >
+        <p>フッター説明（デザイン時プレースホルダ）</p>
+      </div>
+      <div
+        data-shocotte-slot="footer-link-columns"
+        class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div data-shocotte-slot="footer-link-column">
+          <h3
+            data-shocotte-bind="footer.column.title"
+            class="text-sm font-semibold uppercase tracking-wider text-foreground"
+          >
+            サービス
+          </h3>
+          <ul class="mt-4 space-y-2 text-sm text-muted">
+            <li>
+              <a
+                data-shocotte-bind="footer.link.label"
+                data-shocotte-bind-href="footer.link.href"
+                href="/services"
+                class="hover:text-accent hover:underline"
+              >
+                コンサルティング
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        data-shocotte-bind="settings.siteFooterCopyrightHtml"
+        class="mt-4 text-sm text-muted"
+      >
+        <p>© Corp</p>
+      </div>
+    </div>
+  </footer>
+</div>

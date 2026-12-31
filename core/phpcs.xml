@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="ShocottePHPDoc">
+    <description>PHPDoc 必須（整形は Pint が担当）</description>
+
+    <file>app</file>
+    <file>routes</file>
+    <file>database/factories</file>
+    <file>database/seeders</file>
+    <file>database/migrations</file>
+    <file>tests</file>
+
+    <!-- sniff 検証用の意図的違反フィクスチャは対象外 -->
+    <exclude-pattern>*/tests/Fixtures/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg value="p"/>
+
+    <rule ref="Squiz.Commenting.ClassComment">
+        <exclude name="Squiz.Commenting.ClassComment.TagNotAllowed"/>
+    </rule>
+
+    <rule ref="Squiz.Commenting.FunctionComment">
+        <!-- @param Builder<Model> とネイティブ Builder の不一致は許容（PHP はジェネリクス不可） -->
+        <exclude name="Squiz.Commenting.FunctionComment.IncorrectTypeHint"/>
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamComment"/>
+        <exclude name="Squiz.Commenting.FunctionComment.ParamCommentFullStop"/>
+        <!-- PHPDoc は日本語。文末は「。」も `.` も付けない。@param と同じ -->
+        <exclude name="Squiz.Commenting.FunctionComment.ThrowsNoFullStop"/>
+        <!-- Pint が @return void 等を削除するため。戻り値型は PHP 型宣言 + PHPStan で担保 -->
+        <exclude name="Squiz.Commenting.FunctionComment.MissingReturn"/>
+    </rule>
+
+    <!-- Controller でのインライン validate() 禁止（FormRequest に集約する規約の機械的強制） -->
+    <rule ref="./phpcs-rules/Shocotte/Sniffs/Controllers/NoInlineValidationSniff.php"/>
+
+    <!-- app 全体での引数付き app()/resolve()/Container 依存解決禁止（DI を強制） -->
+    <rule ref="./phpcs-rules/Shocotte/Sniffs/App/NoServiceLocatorSniff.php">
+        <exclude-pattern>*/app/Modules/*/Tests/*</exclude-pattern>
+    </rule>
+
+    <!-- HTTP Resource は計算済み DTO/Model の Wire 変換だけに限定 -->
+    <rule ref="./phpcs-rules/Shocotte/Sniffs/HttpResources/PuritySniff.php"/>
+</ruleset>

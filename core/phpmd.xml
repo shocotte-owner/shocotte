@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="Shocotte PHPMD"
+         xmlns="http://pmd.sf.net/ruleset/1.0.0">
+    <description>複雑度・ネスト・長すぎるメソッド</description>
+
+    <rule ref="rulesets/codesize.xml">
+        <exclude name="TooManyPublicMethods"/>
+        <exclude name="ExcessivePublicCount"/>
+    </rule>
+
+    <rule ref="rulesets/design.xml">
+        <exclude name="CouplingBetweenObjects"/>
+        <exclude name="NumberOfChildren"/>
+    </rule>
+</ruleset>

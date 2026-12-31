@@ -1,0 +1,35 @@
+<!-- page.article-list.html -->
+<div class="e2e-import-article-list space-y-4">
+  <p
+    data-shocotte-slot="page-eyebrow"
+    class="text-xs font-medium tracking-wide text-muted"
+  ></p>
+  <h1 data-shocotte-slot="page-title" class="text-2xl font-bold">記事一覧</h1>
+  <div
+    data-shocotte-slot="page-intro"
+    class="prose-theme max-w-none text-muted"
+  >
+    リード
+  </div>
+  <ul data-shocotte-slot="articles" class="divide-y divide-border">
+    <li class="group py-6">
+      <time data-shocotte-bind="article.publishedAt" class="text-sm text-muted">
+        2026.03.15
+      </time>
+      <span data-shocotte-bind="article.tagLabel" class="text-xs text-muted">
+        タグ
+      </span>
+      <a
+        data-shocotte-bind-href="article.slug"
+        data-shocotte-bind="article.title"
+        class="mt-2 block text-lg font-medium text-foreground group-hover:text-accent"
+      >
+        タイトル
+      </a>
+      <p data-shocotte-bind="article.excerpt" class="mt-2 text-sm text-muted">
+        抜粋
+      </p>
+    </li>
+  </ul>
+  <nav data-shocotte-slot="pagination" class="pt-4"></nav>
+</div>

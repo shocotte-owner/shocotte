@@ -1,0 +1,25 @@
+<!-- page.ec-checkout.html -->
+<div
+  class="e2e-import-ec-checkout mx-auto max-w-2xl space-y-8 px-4 py-16 sm:px-6"
+>
+  <header class="space-y-3">
+    <p class="flex flex-col gap-2 sm:flex-row sm:gap-x-4">
+      <a href="/shop/cart" class="text-sm text-accent hover:underline"
+        >← カートへ戻る</a
+      >
+      <a
+        href="/shop/shipping?from=checkout"
+        class="text-sm text-accent hover:underline"
+        >送付先を登録・編集</a
+      >
+    </p>
+    <h1 class="text-3xl font-bold">レジ</h1>
+    <p class="text-sm text-muted">
+      連絡先と送付先を確認し、注文を確定してください。
+    </p>
+  </header>
+  <div
+    class="border-t border-border pt-8"
+    data-shocotte-slot="ec-checkout-view"
+  ></div>
+</div>

@@ -1,0 +1,30 @@
+/**
+ * 取込テーマのヘッダ nav。
+ * 管理画面のナビ項目が部品 HTML の 1 件テンプレより多くても、
+ * リンクを折り返してヘッダの高さを壊さない。
+ *
+ * 公開（取込後の data-shocotte-nav-link）とプレビュー部品 HTML
+ *（data-shocotte-slot="nav"）の両方に効く。
+ *
+ * ::-webkit-scrollbar は nav にネストする。ヘッダ全体をセレクタに並べて
+ * display: none すると、公開サイトのヘッダが消える。
+ */
+header:has([data-shocotte-nav-link]) > :not(nav),
+header:has([data-shocotte-nav-link]) > * > :not(nav),
+header:has([data-shocotte-slot='nav']) > :not(nav),
+header:has([data-shocotte-slot='nav']) > * > :not(nav) {
+  flex-shrink: 0;
+}
+
+header:has([data-shocotte-nav-link]) nav:has([data-shocotte-nav-link]),
+header:has([data-shocotte-slot='nav']) nav[data-shocotte-slot='nav'] {
+  min-width: 0;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

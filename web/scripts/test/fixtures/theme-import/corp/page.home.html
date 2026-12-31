@@ -1,0 +1,108 @@
+<!-- page.home.html -->
+<div class="flex flex-col">
+  <section
+    class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-accent"
+  >
+    <div
+      class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%220.03%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"
+    ></div>
+    <div
+      class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40"
+    >
+      <img
+        src="/placeholder.jpg"
+        alt=""
+        class="pointer-events-none absolute -right-8 top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full object-cover opacity-40 blur-sm lg:block"
+      />
+      <div class="relative max-w-3xl">
+        <p
+          class="mb-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur"
+        >
+          次世代のビジネスソリューション
+        </p>
+        <h1
+          class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
+        >
+          未来を創る、確かな技術力
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">
+          私たちは企業のデジタル変革を支援し、持続可能な成長を実現するパートナーです。
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href="/services"
+            class="inline-flex items-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-slate-100"
+          >
+            サービスを見る
+          </a>
+          <a
+            href="/contact"
+            class="inline-flex items-center rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
+          >
+            お問い合わせ
+          </a>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background to-transparent"
+    ></div>
+  </section>
+
+  <div data-shocotte-top-section="html" data-shocotte-section="html">
+    <div data-shocotte-slot="top-html-body"></div>
+  </div>
+
+  <section
+    data-shocotte-top-section="articles"
+    data-shocotte-section="articles"
+    class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+  >
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2
+          class="text-3xl font-bold tracking-tight text-foreground"
+          data-shocotte-i18n-key="home.articlesTitle"
+        >
+          お知らせ
+        </h2>
+        <p class="mt-2 text-muted" data-shocotte-i18n-key="home.articlesLead">
+          最新のニュースとプレスリリース
+        </p>
+      </div>
+      <a
+        href="/articles"
+        class="hidden text-sm font-medium text-accent transition hover:underline sm:inline"
+      >
+        すべて見る →
+      </a>
+    </div>
+    <div data-shocotte-slot="articles" class="mt-10 divide-y divide-border">
+      <article
+        class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <time
+            data-shocotte-bind="article.publishedAt"
+            class="shrink-0 text-sm text-muted"
+          >
+            2026.03.15
+          </time>
+          <span
+            data-shocotte-bind="article.categoryLabel"
+            class="rounded-full bg-accent/10 px-3 py-0.5 text-xs font-medium text-accent"
+          >
+            プレスリリース
+          </span>
+          <a
+            data-shocotte-bind-href="article.slug"
+            data-shocotte-bind="article.title"
+            class="font-medium text-foreground transition group-hover:text-accent"
+          >
+            タイトル
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
