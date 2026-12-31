@@ -2,7 +2,7 @@
 
 Established on December 31, 2026
 
-SNK WebService Co., Ltd. (the “Company”) permits free evaluation of Shocotte Core and free use on noncommercial personal websites operated by individuals for themselves under this License.
+Under this License, SNK WebService Co., Ltd. (the “Company”) permits users to evaluate Shocotte Core and the additional themes free of charge. Individuals may also use them free of charge on their own noncommercial personal websites.
 
 ## 1. User
 
@@ -10,7 +10,12 @@ The “User” is the individual, corporation or other organization using Core u
 
 ## 2. Scope and access
 
-This License applies only to releases of Shocotte Core (“Core”) that the Company publishes with this License in the [official GitHub repository](https://github.com/shocotte-owner/shocotte). It does not apply to earlier releases or unpublished packages. The package includes the Laravel backend, Next.js web application, standard themes, development tools and tests. Additional themes for Core purchasers, the separately sold RBAC and EC modules and the rights to use them are excluded.
+This License applies only to releases that the Company publishes with this License in the following official GitHub repositories.
+
+- [Shocotte Core](https://github.com/shocotte-owner/shocotte), including the Laravel backend, Next.js web application, standard themes, development tools and tests
+- [Additional themes](https://github.com/shocotte-owner/shocotte-themes) (Atelier, Corp, Folio and SNK Web)
+
+In this License, “Core” refers collectively to Shocotte Core and these additional themes. This License does not apply to earlier releases or unpublished packages. It excludes the separately sold RBAC and EC modules and the rights to use them.
 
 No account on the sales website is required to obtain Core. Obtaining Core creates no order or payment obligation. Including a copy of the Product License in the package does not grant any purchaser rights.
 
@@ -32,7 +37,7 @@ The User must obtain the Company’s prior permission before sharing code with a
 
 ## 6. Use on GitHub and restrictions on redistribution
 
-This License does not limit viewing, forking or other actions permitted under the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) for the Company’s official public repository.
+This License does not limit viewing, forking or other actions permitted under the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) for the Company’s official public repositories.
 
 Except as permitted above and in Sections 1, 4 and 5, the User may not provide, sell, redistribute, lend or publish any part of Core or a modified version to third parties. This includes offering a service that lets third parties use Core as a general-purpose CMS or development platform and transferring or sublicensing rights.
 
@@ -42,9 +47,9 @@ The Company or the respective rights holders retain copyright and other intellec
 
 ## 8. Moving to a commercial license
 
-The commercial license takes effect when card payment is complete or, for a bank transfer, when the Company confirms receipt of the funds. Acceptance of an order or downloading Core alone grants no commercial rights. Those rights do not depend on receiving an invitation to access additional themes or modules or on receiving an email.
+The commercial license takes effect when card payment is complete or, for a bank transfer, when the Company confirms receipt of the funds. Acceptance of an order or downloading Core alone grants no commercial rights. Those rights do not depend on receiving an invitation to access purchased modules or on receiving an email.
 
-Once the User who evaluated Core holds a commercial license for the relevant release, the User may continue using existing modifications under the Product License presented at purchase. There is no need to download the same source release again. The purchase grants no rights to modules outside the purchased products. The commercial license does not retroactively authorize use that exceeded the scope of permission before it took effect.
+The commercial license for Shocotte Core also covers commercial use of the additional themes listed in Section 2. Once the User who evaluated Core holds a commercial license for the relevant release, the User may continue using existing modifications under the Product License presented at purchase. There is no need to download the same source release again. The purchase grants no rights to modules outside the purchased products. The commercial license does not retroactively authorize use that exceeded the scope of permission before it took effect.
 
 ## 9. Applicable version and support
 

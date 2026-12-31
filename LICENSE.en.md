@@ -18,12 +18,13 @@ The Company grants the Purchaser a non-exclusive, perpetual right to use, reprod
 - Sites and systems built using the Product may be used commercially.
 - There is no requirement to display the Shocotte name or credit on a public site or in a deliverable.
 
+The commercial license for Shocotte Core includes commercial use of the additional themes (Atelier, Corp, Folio and SNK Web) that the Company publishes with this License in the [official themes repository](https://github.com/shocotte-owner/shocotte-themes).
 This License does not include the right to use any Shocotte product or module that the Purchaser has not purchased.
 
-The commercial license takes effect when card payment is completed or when the Company confirms receipt of a bank transfer. Acceptance of an order or downloading the source code alone grants no commercial rights. Those rights do not depend on receiving an invitation to access additional themes or modules or on receiving an email.
+The commercial license takes effect when card payment is completed or when the Company confirms receipt of a bank transfer. Acceptance of an order or downloading the source code alone grants no commercial rights. Those rights do not depend on receiving an invitation to access purchased modules or on receiving an email.
 
-Free use under the [Evaluation License](EVALUATION-LICENSE.en.md) is limited to the uses it permits and the releases of Shocotte Core that the Company publishes with that license in its official GitHub repository.
-If the purchase covers the release of Shocotte Core obtained by the Purchaser under the Evaluation License, the Purchaser may continue using its modifications once licensed under this License, without downloading the same release again. This License does not retroactively authorize unlicensed use before it took effect.
+Free use under the [Evaluation License](EVALUATION-LICENSE.en.md) is limited to the uses it permits and the releases of Shocotte Core and the additional themes that the Company publishes with that license in its official GitHub repositories.
+If the purchase covers the release of Shocotte Core or an additional theme obtained by the Purchaser under the Evaluation License, the Purchaser may continue using its modifications once licensed under this License, without downloading the same release again. This License does not retroactively authorize unlicensed use before it took effect.
 
 ## 3. Delivery to clients
 
@@ -47,7 +48,7 @@ This restriction also applies to SaaS and other delivery models where the Produc
 
 The Purchaser may not make the Product source code publicly available in a public repository or elsewhere, nor transfer or sublicense the rights granted under this License to a third party.
 
-This does not limit viewing, forking or other actions permitted by the GitHub Terms of Service for Core as officially published by the Company.
+This does not limit viewing, forking or other actions permitted by the GitHub Terms of Service for Core and the additional themes as officially published by the Company.
 
 Delivery of a completed site or system built for a client project does not constitute resale or redistribution when performed within the scope of Section 3.
 

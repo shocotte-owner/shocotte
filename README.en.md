@@ -25,9 +25,9 @@ Shocotte consists of the following parts.
 
 Public multilingual support is part of the CMS basics, not a module.
 
-## Free evaluation of Core and commercial licensing
+## Free evaluation of Core and additional themes, and commercial licensing
 
-Free use applies only to Core releases published with the [Evaluation License](EVALUATION-LICENSE.en.md) in the [official GitHub repository](https://github.com/shocotte-owner/shocotte). You can inspect, modify and test those releases in a private environment and publish your own noncommercial personal website for free. No Shocotte account or order is required. This does not restrict viewing or forking under the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content).
+Free use applies only to releases of [Core](https://github.com/shocotte-owner/shocotte) and the [four additional themes](https://github.com/shocotte-owner/shocotte-themes) published with the [Evaluation License](EVALUATION-LICENSE.en.md) in their respective official repositories. You can inspect, modify and test those releases in a private environment and publish your own noncommercial personal website for free. No Shocotte account or order is required. This does not restrict viewing or forking under the [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content).
 
 You can evaluate the code with local AI. External AI is permitted only if you can prevent the code from being used for training or reused externally and control access to it. You need prior permission to share code with contractors for evaluation.
 
@@ -35,7 +35,7 @@ Purchase a [commercial license](LICENSE.en.md) before undertaking client work, p
 
 Your commercial license takes effect when card payment is completed or when we confirm receipt of a bank transfer. From that point, we do not accept returns, refunds or cancellations of the Core commercial license due to a change of mind. Read the [commercial disclosure](https://shocotte.jp/en/tokushoho) before purchasing.
 
-Additional themes are reserved for Core commercial license purchasers. RBAC and EC are sold separately and are outside the scope of free evaluation. EC requires commercial licenses for both Core and RBAC. See the [Core evaluation guide](https://manual.shocotte.jp/en/evaluation/) and [Products and prices](https://shocotte.jp/en/shop).
+The Core commercial license includes commercial use of the additional themes. RBAC and EC are sold separately and are outside the scope of free evaluation. GitHub invitations are required only for the private repositories of the modules you purchase. EC requires commercial licenses for both Core and RBAC. See the [Core evaluation guide](https://manual.shocotte.jp/en/evaluation/) and [Products and prices](https://shocotte.jp/en/shop).
 
 ## System layout
 

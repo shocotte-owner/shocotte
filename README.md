@@ -25,9 +25,9 @@ Shocotteは、次の要素で構成されています。
 
 公開多言語はモジュールではなく、CMS基本機能に含まれます。
 
-## Coreの無料評価と商用ライセンス
+## Core・追加テーマの無料評価と商用ライセンス
 
-[評価ライセンス](EVALUATION-LICENSE.md)を同梱して[公式GitHubリポジトリ](https://github.com/shocotte-owner/shocotte)で公開したCoreの版に限り、非公開の環境で無料で評価・改変・テストできます。個人が自ら運営する非営利サイトの公開も無料です。販売サイトの会員登録や注文は不要です。[GitHub利用規約](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)に基づく閲覧やフォークは制限しません。
+[Core](https://github.com/shocotte-owner/shocotte) と[追加テーマ4種](https://github.com/shocotte-owner/shocotte-themes)は、それぞれの公式リポジトリで[評価ライセンス](EVALUATION-LICENSE.md)を同梱して公開した版に限り、非公開の環境で無料で評価・改変・テストできます。個人が自ら運営する非営利サイトの公開も無料です。販売サイトの会員登録や注文は不要です。[GitHub利用規約](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content)に基づく閲覧やフォークは制限しません。
 
 評価にはローカルAIを使えます。外部AIは、コードの学習利用と外部での再利用を防ぎ、アクセスを管理できる場合に利用できます。委託先への評価用コードの共有には事前の許可が必要です。
 
@@ -35,7 +35,7 @@ Shocotteは、次の要素で構成されています。
 
 商用ライセンスは、カード払いでは決済完了時、銀行振込では当社が着金を確認した時点で有効になります。Coreの商用ライセンスは、この時点からお客様都合による返品・返金・キャンセルをお受けできません。購入前に[特定商取引法に基づく表記](https://shocotte.jp/tokushoho)をご確認ください。
 
-追加テーマはCoreの商用ライセンス購入者向けです。RBAC・ECモジュールは別売りで、無料評価には含まれません。ECにはCoreとRBACの商用ライセンスが必要です。[Coreの評価手順](https://manual.shocotte.jp/ja/evaluation/)と[商品・価格](https://shocotte.jp/shop)を参照してください。
+Coreの商用ライセンスには追加テーマの商用利用も含まれます。別売りのRBAC・ECモジュールは無料評価の対象外です。GitHubでの招待が必要なのは、購入したモジュールの非公開リポジトリだけです。ECにはCoreとRBACの商用ライセンスが必要です。[Coreの評価手順](https://manual.shocotte.jp/ja/evaluation/)と[商品・価格](https://shocotte.jp/shop)を参照してください。
 
 ## システム構成
 
