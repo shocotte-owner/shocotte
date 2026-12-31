@@ -31,6 +31,36 @@ class ApiCaseTest extends TestCase
         );
     }
 
+    /** 翻訳マップは言語コードの区切りと大文字小文字を保ったまま往復する */
+    public function test_locale_map_round_trip_preserves_language_tags(): void
+    {
+        $translations = [
+            'ja' => '案内',
+            'zh-hans' => '简体中文',
+            'zh-hant' => '繁體中文',
+            'pt-BR' => 'Português',
+            'sr-Latn-RS' => 'Srpski',
+        ];
+        $attributes = ['digital_access_html' => $translations];
+
+        $wire = ApiCase::toCamelKeys($attributes);
+
+        $this->assertSame(['digitalAccessHtml' => $translations], $wire);
+        $this->assertSame($attributes, ApiCase::mapModelInput($wire, ['digital_access_html']));
+    }
+
+    /** ページャを含む応答の再帰変換でも言語コードを維持する */
+    public function test_encode_preserves_locale_keys_in_paginated_items(): void
+    {
+        $labels = ['zh-hans' => '优惠', 'zh-hant' => '優惠'];
+        $page = new LengthAwarePaginator([['discount_label' => $labels]], 1, 10, 1);
+
+        $wire = ApiCase::encode(['product_list' => $page]);
+
+        $this->assertSame(1, $wire['productList']['currentPage']);
+        $this->assertSame([['discountLabel' => $labels]], $wire['productList']['data']);
+    }
+
     /** Wire camel からモデル属性 snake だけを抽出する */
     public function test_map_model_input(): void
     {
@@ -71,7 +101,7 @@ class ApiCaseTest extends TestCase
         $wire = ['payload' => ['fullName' => 'Ada', 'emailAddress' => 'a@example.com']];
 
         $this->assertSame([], ApiCase::mapModelInput($wire, ['title']));
-        $this->assertSame($wire['payload'], $wire['payload']);
+        $this->assertSame($wire, ApiCase::mapModelInput($wire, ['payload']));
     }
 
     /** 設定マップの camel キーを Setting.key（snake）に正規化する */

@@ -9,13 +9,47 @@ use App\Models\Article;
 use App\Models\Page;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Laravel\Sanctum\Sanctum;
+use Tests\Support\EnablesSixPublicLocales;
 use Tests\TestCase;
 
 /** 記事・固定ページの translatable Wire 契約 */
 final class TranslatableContentWireTest extends TestCase
 {
+    use EnablesSixPublicLocales;
     use RefreshDatabase;
+
+    /** 記事・固定ページの編集用データを再保存しても、簡体字と繁体字の言語コードを保持する */
+    public function test_admin_content_preserves_hyphenated_locales_when_resaved(): void
+    {
+        $this->enableSixPublicLocales();
+        Sanctum::actingAs(User::factory()->admin()->create());
+        $titles = [
+            'ja' => '記事', 'en' => 'Article', 'de' => 'Artikel', 'fr' => 'Article',
+            'zh-hans' => '简体标题', 'zh-hant' => '繁體標題',
+        ];
+        $attributes = ['title' => $titles, 'meta_title' => $titles];
+        $contents = [
+            'articles' => Article::factory()->create($attributes),
+            'pages' => Page::factory()->create($attributes),
+        ];
+
+        foreach ($contents as $route => $content) {
+            $url = '/api/admin/'.$route.'/'.$content->id;
+            $detail = $this->getJson($url)->assertOk()
+                ->assertJsonPath('title', $titles)
+                ->assertJsonPath('metaTitle', $titles);
+
+            $input = Arr::only($detail->json(), [
+                'title', 'metaTitle', 'slug', 'pageType', 'status', 'visibility', 'updatedAt',
+            ]);
+            $this->putJson($url, $input)->assertOk()
+                ->assertJsonPath('title', $titles)
+                ->assertJsonPath('metaTitle', $titles);
+            self::assertSame($titles, $content->fresh()?->meta_title);
+        }
+    }
 
     /** 公開多言語 OFF 時は string 入力で保存し、管理 API は string を返す */
     public function test_admin_article_accepts_string_when_public_i18n_disabled(): void

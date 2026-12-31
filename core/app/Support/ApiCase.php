@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
 final class ApiCase
 {
     /**
-     * 配列キーを再帰的に camelCase 化する
+     * snake_case のキーだけを再帰的に camelCase 化し、言語コードなどの識別子は維持する
      *
      * @param  array<string, mixed> $data 変換元.
      * @return array<string, mixed>
@@ -24,7 +24,7 @@ final class ApiCase
         $out = [];
 
         foreach ($data as $key => $value) {
-            $camelKey = is_string($key) ? Str::camel($key) : $key;
+            $camelKey = is_string($key) && str_contains($key, '_') ? Str::camel($key) : $key;
             $out[$camelKey] = match (true) {
                 is_array($value) => self::toCamelKeys($value),
                 default => $value,
